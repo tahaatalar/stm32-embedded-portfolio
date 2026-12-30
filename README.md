@@ -1,25 +1,47 @@
 # STM32 & Embedded Systems Portfolio
 
-Embedded systems, low-level C programming, hardware experiments, and engineering computation studies developed during my B.Sc. in Electrical and Electronics Engineering at Eskişehir Osmangazi University (ESOGÜ).
+Small, self-contained exercises in register-level C, Arduino, data structures and numerical methods, from my B.Sc. in Electrical and Electronics Engineering at Eskişehir Osmangazi University (ESOGÜ).
 
-## Repository Structure
+## Contents
 
-| Folder | Description | Platform / Language |
+| Folder | What it does | Platform |
 | :--- | :--- | :--- |
-| `01-stm32-bare-metal-blink/` | Register-level PA5 (LD2) LED toggle via `RCC_AHB1ENR`, `GPIOA_MODER`, and `GPIOA_ODR` | STM32 NUCLEO-F446RE / C |
-| `02-arduino-experiments/` | ATmega328P digital I/O, pin anatomy, and breadboard sensor integration notes (HC-SR04, DHT11, 16x2 LCD, DS3231 RTC, Relay, HC-05) | Arduino Uno R3 / C++ |
-| `03-c-data-structures/` | Dynamic memory management (`malloc`/`free`) and singly linked list implementation | C |
-| `04-matlab-numerical-methods/` | Regression (exponential, power, saturation, multiple, polynomial), Newton/Lagrange interpolation, root-finding (Bisection, False-Position, Newton-Raphson, Secant, Fixed-Point), Taylor series, and Simpson 3/8 integration | MATLAB |
-| `05-cad-fusion-autocad/` | 3D-printable STL parts and technical CAD studies | Fusion 360 / AutoCAD |
+| [`01-stm32-bare-metal-blink`](01-stm32-bare-metal-blink) | Blinks the on-board LED (PA5) by writing to `RCC_AHB1ENR`, `GPIOA_MODER` and `GPIOA_ODR` directly, without HAL | NUCLEO-F446RE, C |
+| [`02-arduino-experiments`](02-arduino-experiments) | Non-blocking LED blink built on `millis()` | Arduino Uno R3, C++ |
+| [`03-c-data-structures`](03-c-data-structures) | Singly linked list with `malloc` / `free` | C |
+| [`04-matlab-numerical-methods`](04-matlab-numerical-methods) | Root finding, interpolation, regression, Taylor series and Simpson 3/8 integration | MATLAB / GNU Octave |
+| [`05-cad-fusion-autocad`](05-cad-fusion-autocad) | Notes on my CAD work | Fusion 360, AutoCAD |
 
-## Hardware & Tools
-- **Microcontrollers:** STM32 NUCLEO-F446RE (ARM Cortex-M4), Arduino Uno R3 (ATmega328P)
-- **IDEs & Languages:** STM32CubeIDE, Arduino IDE, C, MATLAB
-- **CAD & Design:** Autodesk Fusion 360, AutoCAD
-- **Measurement & Lab:** Multimeter circuit continuity/voltage debugging, 3.3V vs. 5V logic level & 5V-tolerant (FT) pin verification
+## Running the examples
 
-## Unmanned Ground Vehicle (UGV / İKA) Propulsion Study
-As part of our student UGV research group, I worked on drivetrain and actuation trade-offs:
-- Brushed DC vs. Brushless DC (BLDC) motor torque-speed characteristics
-- Gearbox/reducer torque multiplication and mechanical efficiency calculations
-- Chain-drive vs. hub-motor comparison for chassis packaging and weight distribution
+**STM32:** create an empty C project for the STM32F446RE in STM32CubeIDE, replace `main.c` with the one here, then build and flash.
+
+**Arduino:** open `blink.ino` in the Arduino IDE, select *Arduino Uno* and upload.
+
+**C:**
+
+```bash
+gcc -Wall -Wextra -o linked_list 03-c-data-structures/linked_list.c
+./linked_list          # 10 -> 20 -> 30 -> NULL
+```
+
+**Numerical methods:** run any script in MATLAB, or with GNU Octave:
+
+```bash
+octave-cli 04-matlab-numerical-methods/root_finding_methods.m
+```
+
+## Sample results
+
+Roots of `f(x) = x² - 3x - 5` near `x = 4`, with a relative tolerance of 1e-5 %:
+
+| Method | Root | Iterations |
+| :--- | ---: | ---: |
+| Bisection | 4.19258 | 23 |
+| False position | 4.19258 | 9 |
+| Secant | 4.19258 | 5 |
+| Newton-Raphson | 4.19258 | 4 |
+
+## Tools
+
+STM32CubeIDE, Arduino IDE, MATLAB, Fusion 360, AutoCAD
